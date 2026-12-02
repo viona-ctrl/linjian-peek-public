@@ -31,20 +31,3 @@ services:
         value: 0.0.0.0
       - key: LINJIAN_KEEP
         value: 3
-
-  - type: web
-    name: zhangxinchuang-mcp
-    runtime: node
-    plan: free
-    rootDir: mcp
-    buildCommand: npm install
-    startCommand: npm start
-    envVars:
-      - fromGroup: zhangxinchuang-public-shared
-      # 自动取 server 的公网 HTTPS 地址，例如 https://zhangxinchuang-server-xxxx.onrender.com
-      # 不再取 property: hostport，避免部分环境下 MCP 访问 Render 内网地址 fetch failed。
-      - key: LINJIAN_URL
-        fromService:
-          type: web
-          name: zhangxinchuang-server
-          envVarKey: RENDER_EXTERNAL_URL
